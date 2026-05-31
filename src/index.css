@@ -1,0 +1,167 @@
+@import "tailwindcss";
+
+/* Enable class-based dark mode in Tailwind CSS v4 */
+@variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  body {
+    font-family: 'Outfit', sans-serif;
+  }
+  
+  code, .mono {
+    font-family: 'JetBrains Mono', monospace;
+  }
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+.dark ::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.2);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(156, 163, 175, 0.3);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(156, 163, 175, 0.5);
+}
+
+/* High-Tech Grid Pattern Overlay for professional command rooms */
+.command-grid {
+  background-image: radial-gradient(rgba(148, 163, 184, 0.05) 1px, transparent 0);
+  background-size: 20px 20px;
+}
+
+.dark .command-grid {
+  background-image: radial-gradient(rgba(16, 185, 129, 0.06) 1.2px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* Custom Leaflet Map Styling Override for Control Room Look */
+.leaflet-container {
+  font-family: 'Outfit', sans-serif;
+  background: #0f172a !important;
+}
+
+.leaflet-bar {
+  border: none !important;
+  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1) !important;
+}
+
+.leaflet-bar a {
+  background-color: rgb(255 255 255) !important;
+  color: rgb(30 41 59) !important;
+  border-bottom: 1px solid rgb(241 245 249) !important;
+}
+
+.dark .leaflet-bar a {
+  background-color: rgb(30 41 59) !important;
+  color: rgb(241 245 249) !important;
+  border-bottom: 1px solid rgb(51 65 85) !important;
+}
+
+.leaflet-popup-content-wrapper {
+  background: rgb(255 255 255) !important;
+  color: rgb(15 23 42) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1) !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+}
+
+.dark .leaflet-popup-content-wrapper {
+  background: rgb(15, 23, 42) !important;
+  color: rgb(241 245 249) !important;
+  border: 1px solid rgb(30, 41, 59) !important;
+  box-shadow: 0 0 25px rgba(16, 185, 129, 0.1) !important;
+}
+
+.leaflet-popup-content {
+  margin: 0 !important;
+  line-height: inherit !important;
+}
+
+.leaflet-popup-tip {
+  background: rgb(255 255 255) !important;
+}
+
+.dark .leaflet-popup-tip {
+  background: rgb(15, 23, 42) !important;
+  border: 1px solid rgb(30, 41, 59) !important;
+}
+
+/* Custom blinking animations */
+@keyframes blink {
+  0%, 100% { opacity: 0.2; }
+  50% { opacity: 1; }
+}
+
+.animate-blink {
+  animation: blink 1.5s infinite ease-in-out;
+}
+
+/* Custom ripple / sonar animation */
+@keyframes sonar {
+  0% {
+    transform: scale(0.8);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+
+.animate-sonar {
+  animation: sonar 2s infinite ease-out;
+}
+
+/* Cylinder Visual Styling */
+.cylinder-container {
+  perspective: 1000px;
+}
+
+.cylinder-3d {
+  transform-style: preserve-3d;
+}
+
+.cylinder-top {
+  transform: translateZ(20px);
+}
+
+/* CSS Ripple Water-Wave Wave Simulation */
+@keyframes wave {
+  0% {
+    transform: translateX(0) translateZ(0) scaleY(1);
+  }
+  50% {
+    transform: translateX(-25%) translateZ(0) scaleY(0.8);
+  }
+  100% {
+    transform: translateX(-50%) translateZ(0) scaleY(1);
+  }
+}
+
+.animate-wave {
+  animation: wave 12s linear infinite;
+}
+
+/* Dynamic glowing pulses */
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 8px rgba(16, 185, 129, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(16, 185, 129, 0.45);
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 3s infinite ease-in-out;
+}
