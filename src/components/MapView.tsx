@@ -11,6 +11,10 @@ export const MapView: React.FC = () => {
   const mapRef = useRef<L.Map | null>(null);
   const markersLayerRef = useRef<L.LayerGroup | null>(null);
 
+  const criticalBins = bins.filter((bin) => bin.status === 'critical').length;
+  const warningBins = bins.filter((bin) => bin.status === 'warning').length;
+  const activeBins = bins.length;
+
   // Center coordinate of Bhopal city
   const BHOPAL_COORDS: L.LatLngExpression = [23.2599, 77.4126];
 
@@ -202,23 +206,52 @@ export const MapView: React.FC = () => {
   }, [bins, collectors, showOnlyCritical]);
 
   return (
-    <div className="relative w-full h-[450px] sm:h-[500px] rounded-3xl overflow-hidden shadow-lg border border-slate-200 dark:border-slate-800/80 dark:border-emerald-500/10 shadow-slate-200/50 dark:shadow-emerald-500/5 transition-all duration-300">
-      
+    <div className="relative w-full h-[450px] sm:h-[500px] rounded-[28px] overflow-hidden border border-slate-200/80 bg-gradient-to-br from-slate-50 via-white to-emerald-50 shadow-[0_18px_45px_-18px_rgba(15,23,42,0.35)] dark:border-slate-800 dark:bg-gradient-to-br dark:from-slate-950 dark:via-slate-900 dark:to-emerald-950/20 transition-all duration-300">
+      {/* Subtle background glow */}
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(16,185,129,0.08),transparent_20%)] pointer-events-none" />
+
       {/* Dynamic Leaflet DOM */}
-      <div ref={mapContainerRef} className="w-full h-full" />
+      <div ref={mapContainerRef} className="relative z-0 w-full h-full" />
+
+      {/* Top-left network summary */}
+      <div className="absolute left-4 top-4 z-[1000] rounded-2xl border border-white/70 bg-white/85 p-3.5 shadow-xl backdrop-blur-xl dark:border-slate-800/80 dark:bg-slate-900/85">
+        <div className="flex items-center gap-2">
+          <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-300">
+            <Map className="h-4 w-4" />
+          </span>
+          <div>
+            <p className="text-[10px] font-black uppercase tracking-[0.3em] text-slate-400 dark:text-slate-500">
+              Waste network
+            </p>
+            <h4 className="text-sm font-extrabold text-slate-800 dark:text-white">
+              Bhopal GIS Live
+            </h4>
+          </div>
+        </div>
+        <div className="mt-3 flex items-center gap-2">
+          <span className="rounded-full bg-emerald-500/10 px-2.5 py-1 text-[10px] font-bold text-emerald-700 dark:text-emerald-300">
+            {activeBins} bins
+          </span>
+          <span className="rounded-full bg-amber-500/10 px-2.5 py-1 text-[10px] font-bold text-amber-700 dark:text-amber-300">
+            {warningBins} warning
+          </span>
+          <span className="rounded-full bg-rose-500/10 px-2.5 py-1 text-[10px] font-bold text-rose-700 dark:text-rose-300">
+            {criticalBins} critical
+          </span>
+        </div>
+      </div>
       
       {/* Absolute top-right Overlay: Interactive legend & filters panel */}
-      <div className="absolute top-4 right-4 z-[1000] bg-white/95 dark:bg-slate-900/90 backdrop-blur-md border border-slate-200/85 dark:border-slate-800/90 p-4 rounded-2xl shadow-xl flex flex-col gap-3 max-w-[210px] transition-all duration-300 select-none">
-        
-        <div className="flex items-center gap-2 border-b border-slate-100 dark:border-slate-800/80 pb-2">
-          <Map className="w-4 h-4 text-emerald-500 flex-shrink-0" />
-          <span className="text-[10px] font-black text-slate-800 dark:text-white uppercase tracking-wider">
+      <div className="absolute right-4 top-4 z-[1000] max-w-[230px] rounded-2xl border border-slate-200/70 bg-white/90 p-4 shadow-2xl backdrop-blur-xl dark:border-slate-800/80 dark:bg-slate-900/90">
+        <div className="flex items-center gap-2 border-b border-slate-100 pb-2 dark:border-slate-800/80">
+          <Map className="h-4 w-4 text-emerald-500" />
+          <span className="text-[10px] font-black uppercase tracking-[0.28em] text-slate-800 dark:text-white">
             GIS Live Legend
           </span>
         </div>
 
         {/* Legend status indicators */}
-        <div className="space-y-1.5 text-[10px] font-bold text-slate-500 dark:text-slate-400">
+        <div className="mt-3 space-y-2 text-[10px] font-bold text-slate-500 dark:text-slate-400">
           <div className="flex items-center gap-2">
             <span className="h-2.5 w-2.5 rounded-full bg-[#EF4444] animate-pulse"></span>
             <span>Critical (&gt;85%)</span>
@@ -234,28 +267,28 @@ export const MapView: React.FC = () => {
         </div>
 
         {/* Live Map Alarm Filter Switch */}
-        <div className="border-t border-slate-100 dark:border-slate-800/80 pt-2.5 mt-1">
+        <div className="mt-3 border-t border-slate-100 pt-3 dark:border-slate-800/80">
           <button
             onClick={() => setShowOnlyCritical(!showOnlyCritical)}
-            className={`w-full py-2 px-3 rounded-xl text-[10px] font-black uppercase tracking-wider transition-all duration-200 cursor-pointer shadow-sm border flex items-center justify-center gap-1.5 ${
+            className={`w-full rounded-xl border px-3 py-2 text-[10px] font-black uppercase tracking-[0.22em] transition-all duration-200 ${
               showOnlyCritical
-                ? 'bg-rose-500 text-white border-rose-600 shadow-rose-500/20'
-                : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700/80 hover:bg-slate-200'
+                ? 'border-rose-500 bg-rose-500 text-white shadow-lg shadow-rose-500/20'
+                : 'border-slate-200 bg-slate-100 text-slate-700 hover:bg-slate-200 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700'
             }`}
           >
-            <ShieldAlert className="w-3.5 h-3.5 flex-shrink-0" />
-            <span>{showOnlyCritical ? "Show All Bins" : "Isolate Critical"}</span>
+            <span className="flex items-center justify-center gap-1.5">
+              <ShieldAlert className="h-3.5 w-3.5" />
+              {showOnlyCritical ? 'Show All Bins' : 'Isolate Critical'}
+            </span>
           </button>
         </div>
-
       </div>
 
       {/* Coordinate & GIS Status pill */}
-      <div className="absolute bottom-4 left-4 bg-white/90 backdrop-blur-md dark:bg-slate-900/90 text-slate-500 dark:text-slate-400 px-3.5 py-2 rounded-xl text-[9px] font-extrabold border border-slate-200 dark:border-slate-800/80 z-10 shadow-md pointer-events-none select-none tracking-wider uppercase flex items-center gap-2">
+      <div className="absolute bottom-4 left-4 z-10 flex items-center gap-2 rounded-2xl border border-slate-200/70 bg-white/90 px-3.5 py-2 text-[9px] font-extrabold uppercase tracking-[0.26em] text-slate-500 shadow-md backdrop-blur-md pointer-events-none dark:border-slate-800/80 dark:bg-slate-900/90 dark:text-slate-400">
         <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-ping"></span>
         <span>Centered Bhopal &bull; 23.2599° N, 77.4126° E</span>
       </div>
-
     </div>
   );
 };
